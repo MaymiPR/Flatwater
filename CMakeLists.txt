@@ -47,7 +47,7 @@ option(FLATWATER_CLAP "Build CLAP plugins" ON)
 if(FLATWATER_CLAP)
     FetchContent_Declare(clap_juce_extensions
         GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
-        GIT_TAG 6bde108329ff9fc24404b79b8b397261a75cf6a8
+        GIT_TAG 6da5b6dc5b3c342c99409410c2251c3f95a0b761
         GIT_SUBMODULES_RECURSE ON)
     FetchContent_MakeAvailable(clap_juce_extensions)
 endif()
