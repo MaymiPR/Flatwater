@@ -15,7 +15,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 include(FetchContent)
 FetchContent_Declare(JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 9.0.5
+    GIT_TAG 9.0.7
     GIT_SHALLOW ON)
 FetchContent_MakeAvailable(JUCE)
 # JUCE's helper-tool bootstrap sets the environment variable CMAKE_GENERATOR_PLATFORM inside this CMake process for
@@ -25,13 +25,13 @@ FetchContent_MakeAvailable(JUCE)
 unset(ENV{CMAKE_GENERATOR_PLATFORM})
 # A tag can be moved: build only from the commit it pointed to when chosen
 # (unless FETCHCONTENT_SOURCE_DIR_JUCE points at a JUCE of your own).
-set(FLATWATER_JUCE_COMMIT d60b7a78030661574a615b586d9325ba7a7fa7dd)
+set(FLATWATER_JUCE_COMMIT ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a)
 if(NOT FETCHCONTENT_SOURCE_DIR_JUCE)
     find_package(Git REQUIRED)
     execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse HEAD WORKING_DIRECTORY ${juce_SOURCE_DIR}
         OUTPUT_VARIABLE juce_commit OUTPUT_STRIP_TRAILING_WHITESPACE)
     if(NOT juce_commit STREQUAL FLATWATER_JUCE_COMMIT)
-        message(FATAL_ERROR "JUCE 9.0.5 is at ${juce_commit}, expected ${FLATWATER_JUCE_COMMIT}")
+        message(FATAL_ERROR "JUCE 9.0.7 is at ${juce_commit}, expected ${FLATWATER_JUCE_COMMIT}")
     endif()
 endif()
 # JUCE's VST3 editor ignores the keys a host offers it (FL Studio's Ctrl+Z then never reaches the plug-in): patch it
@@ -47,7 +47,7 @@ option(FLATWATER_CLAP "Build CLAP plugins" ON)
 if(FLATWATER_CLAP)
     FetchContent_Declare(clap_juce_extensions
         GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
-        GIT_TAG 6bde108329ff9fc24404b79b8b397261a75cf6a8
+        GIT_TAG 6da5b6dc5b3c342c99409410c2251c3f95a0b761
         GIT_SUBMODULES_RECURSE ON)
     FetchContent_MakeAvailable(clap_juce_extensions)
 endif()
@@ -185,7 +185,7 @@ if(WIN32 AND FLATWATER_TOOLS)
     target_link_libraries(OggDecode PRIVATE juce::juce_audio_formats juce::juce_recommended_config_flags)
 endif()
 
-# GCC 13 reads a reference into a juce::Span view in JUCE 9.0.5's own code (LookAndFeel_V2's alert window buttons) as
+# GCC 13 reads a reference into a juce::Span view in JUCE 9.0.7's own code (LookAndFeel_V2's alert window buttons) as
 # dangling: a false alarm (GCC 14 knows span-like views; GCC before 13 has no such warning). Silenced for JUCE's
 # module files only (every target is defined in this directory: the plug-ins are included), so Flatwater's own code
 # keeps the warning.
